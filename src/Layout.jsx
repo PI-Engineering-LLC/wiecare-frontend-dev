@@ -447,7 +447,8 @@ export default function Layout({ children, currentPageName }) {
 
         {/* Scrollable main content */}
         <main className="flex-1 overflow-y-auto">
-          <div className="p-4 md:p-6 max-w-full">
+          <div className="p-4 md:p-6 max-w-full"
+          style={{ paddingBottom: 'calc(6rem + env(safe-area-inset-bottom, 0px))' }}>
           {isSuspended && (
               <div className="mb-4 md:mb-6 bg-red-50 border border-red-200 rounded-2xl p-4 flex items-start gap-3">
                 <AlertTriangle className="h-5 w-5 text-red-500 flex-shrink-0 mt-0.5" />
