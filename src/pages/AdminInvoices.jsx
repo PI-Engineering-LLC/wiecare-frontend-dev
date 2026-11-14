@@ -614,7 +614,7 @@ export default function AdminInvoices() {
                 <Input type="date" value={paymentData.date?.split('T')[0]} onChange={(e) => setPaymentData({ ...paymentData, date: e.target.value })} className="mt-1" />
               </div>
               <div>
-                <Label>Reference</Label>
+                <Label>Reference</Label> 
                 <Input value={paymentData.reference} onChange={(e) => setPaymentData({ ...paymentData, reference: e.target.value })} className="mt-1" placeholder="Transaction ID, check number..." />
               </div>
             </div>
