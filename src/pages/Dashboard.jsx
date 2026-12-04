@@ -70,7 +70,8 @@ export default function Dashboard() {
 
   const pendingInvoices = invoices.filter(i => i.status === 'pending' || i.status === 'overdue');
   const overdueInvoices = invoices.filter(i => i.status === 'overdue');
-  const totalDue = pendingInvoices.reduce((sum, i) => sum + Number(i.balance_due || i.total_amount || 0), 0);
+  const totalDue = invoices.reduce((sum, inv) => sum + Number(inv.balance_due || (inv.total_amount - (inv.amount_paid || 0) || 0)), 0);
+
 
   const pendingMaintenance = maintenance.filter(m => m.status === 'pending');
   const scheduledMaintenance = maintenance.filter(m => m.status === 'scheduled');
