@@ -197,7 +197,7 @@ useEffect(() => {
 
   const totalInvoices = invoices.length;
   const totalDue = invoices.reduce((sum, inv) => sum + Number(inv.balance_due || (inv.total_amount - (inv.amount_paid || 0) || 0)), 0);
-  const pendingInvoices = invoices.filter(i => i.status === 'pending' || i.status === 'partial');
+  const pendingInvoices = invoices.filter(i => i.status === 'pending' || i.status === 'overdue' || i.status === 'partial'|| i.status === 'sent');
   const overdueInvoices = invoices.filter(i => i.status === 'overdue');
   const getStatusColors = (status) => {
     const map = {

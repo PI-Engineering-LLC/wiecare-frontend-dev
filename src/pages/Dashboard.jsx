@@ -68,7 +68,7 @@ export default function Dashboard() {
     enabled: !!user?.id,
   });
 
-  const pendingInvoices = invoices.filter(i => i.status === 'pending' || i.status === 'overdue');
+  const pendingInvoices = invoices.filter(i => i.status === 'pending' || i.status === 'overdue' || i.status === 'partial'|| i.status === 'sent');
   const overdueInvoices = invoices.filter(i => i.status === 'overdue');
   const totalDue = invoices.reduce((sum, inv) => sum + Number(inv.balance_due || (inv.total_amount - (inv.amount_paid || 0) || 0)), 0);
 
